@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67 34" fill="#f3f2f2"><path d="M0 33V1h7l10 16L27 1h7v32h-7V14L17 29 7 14v19zM38 33V1h15c15 0 17 17 6 21l8 11h-9l-9-15h5c6 0 6-10 0-10h-9v25z"/><path d="m49 18 9 15h9L56.6 18z" fill="#c72a08"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 100" fill="#F7F6F4" role="img" aria-label="Maurice Rahme with Roger facing forward inside the R">
+  <path transform="matrix(1 0 -.18 1 18 0)" d="M0 100V0H31L57 34 83 0H114V100H88V39L57 66 26 39V100Z"/>
+  <path fill-rule="evenodd" d="M124 100L142 0H200C223 0 235.93 11.5 231.97 33.5C229.18 49 219.29 59.5 204.126 64.3L227 100H194L174.08 69H155.58L150 100ZM162 49Q157.5 49 157.5 44.5V28Q157.5 23.5 162 23.5H163.4V17A2.6 2.6 0 0 1 168.6 17V23.5H198.4V17A2.6 2.6 0 0 1 203.6 17V23.5H205Q209.5 23.5 209.5 28V44.5Q209.5 49 205 49Z"/>
+  <style>@media (max-width: 80px) { .sensor { y: 36.5px; height: 8px; rx: 4px; } }</style>
+  <rect class="sensor" x="163.75" y="38.7" width="39.5" height="4.8" rx="2.4" fill="#C72A08"/>
+</svg>
