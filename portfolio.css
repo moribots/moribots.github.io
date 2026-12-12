@@ -107,6 +107,10 @@ footer h2 {margin-bottom:24px}
   .outlet {font-size:14px}
   .row svg {grid-column:3;grid-row:1/3}
 }
+/* Keep one preview per row on touch screens, including landscape phones. */
+@media (min-width:681px) and (hover:none), (min-width:681px) and (pointer:coarse) {
+  #work .grid {grid-template-columns:minmax(0,1fr);max-width:720px;margin-inline:auto}
+}
 @media (max-width:680px) {
   .hero {display:flex;flex-direction:column;align-items:stretch}
   .intro {width:100%;padding:39px 0 32px}

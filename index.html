@@ -361,9 +361,15 @@ title: Maurice Rahme
 </script>
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scrollPreview = window.matchMedia('(max-width: 680px), (hover: none), (pointer: coarse)');
+  const photos = [...document.querySelectorAll('#work .photo')];
+  const header = document.querySelector('header');
   let active = null;
+  let frame = 0;
 
   function stopPreview() {
+    cancelAnimationFrame(frame);
+    frame = 0;
     if (!active) return;
     const {photo, video} = active;
     active = null;
@@ -372,34 +378,84 @@ title: Maurice Rahme
     video.currentTime = 0;
   }
 
-  document.querySelectorAll('#work .photo').forEach(photo => {
+  async function playPreview(photo) {
+    if (active?.photo === photo) return;
+    stopPreview();
+    if (!photo || document.hidden || reduceMotion.matches) return;
     const video = photo.querySelector('video');
-    photo.addEventListener('pointerenter', async event => {
-      if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
-      stopPreview();
-      const preview = {photo, video};
-      active = preview;
-      video.muted = true;
-      try {
-        await video.play();
-        // A pointer can leave and re-enter before the first frame is ready.
-        if (active === preview) photo.classList.add('playing');
-      } catch {
-        if (active === preview) stopPreview();
+    const preview = {photo, video};
+    active = preview;
+    video.muted = true;
+    try {
+      await video.play();
+      // A fast scroll can select another card before the first frame arrives.
+      if (active === preview) photo.classList.add('playing');
+    } catch {
+      // Keep the still image visible if the browser declines autoplay.
+      if (active === preview) stopPreview();
+    }
+  }
+
+  function updateScrollPreview() {
+    frame = 0;
+    if (!scrollPreview.matches || document.hidden || reduceMotion.matches) return;
+    const top = header.getBoundingClientRect().bottom;
+    const bottom = window.innerHeight;
+    const center = (top + bottom) / 2;
+    let closest = null;
+    let distance = Infinity;
+    for (const photo of photos) {
+      const rect = photo.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, bottom) - Math.max(rect.top, top);
+      // Count only the usable viewport when a landscape phone is shorter than the video.
+      if (!rect.height || visible < Math.min(rect.height, bottom - top) * 0.5) continue;
+      if (photo.closest('article').contains(document.activeElement)) {
+        closest = photo;
+        break;
       }
+      const offset = Math.abs((rect.top + rect.bottom) / 2 - center);
+      if (offset < distance) {
+        closest = photo;
+        distance = offset;
+      }
+    }
+    playPreview(closest);
+  }
+
+  function schedulePreview() {
+    if (!frame && scrollPreview.matches && !document.hidden && !reduceMotion.matches) {
+      frame = requestAnimationFrame(updateScrollPreview);
+    }
+  }
+
+  for (const photo of photos) {
+    const card = photo.closest('article');
+    photo.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && !scrollPreview.matches) playPreview(photo);
     });
-    photo.addEventListener('pointerleave', () => {
-      if (active?.photo === photo) stopPreview();
+    photo.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' && !scrollPreview.matches && active?.photo === photo) stopPreview();
     });
-  });
+    card.addEventListener('focusin', schedulePreview);
+    card.addEventListener('focusout', schedulePreview);
+  }
+  window.addEventListener('scroll', schedulePreview, {passive:true});
+  window.addEventListener('resize', schedulePreview);
+  window.addEventListener('pageshow', schedulePreview);
+  window.addEventListener('focus', schedulePreview);
+  window.addEventListener('pagehide', stopPreview);
+  window.addEventListener('blur', stopPreview);
+  document.addEventListener('visibilitychange', () => document.hidden ? stopPreview() : schedulePreview());
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') stopPreview();
   });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopPreview();
-  });
-  window.addEventListener('blur', stopPreview);
-  reduceMotion.addEventListener('change', stopPreview);
+  for (const preference of [scrollPreview, reduceMotion]) {
+    preference.addEventListener('change', () => {
+      stopPreview();
+      schedulePreview();
+    });
+  }
+  schedulePreview();
 </script>
 <script>
   const gallery = new IntersectionObserver(entries => {
@@ -433,6 +489,7 @@ title: Maurice Rahme
       if (target === earlier) earlier.open = true;
       if (target) target.scrollIntoView();
       else window.scrollTo(0,0);
+      schedulePreview();
     }
   }
   window.addEventListener('hashchange', openSection);
