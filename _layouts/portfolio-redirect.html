@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.collection == "projects" or page.collection == "posts" %}
+    {% assign section = page.url | remove_first: "/" | remove: ".html" %}
+  {% elsif page.url contains "/blog" %}
+    {% assign section = "blog" %}
+  {% elsif page.url contains "/about" %}
+    {% assign section = "top" %}
+  {% else %}
+    {% assign section = "contact" %}
+  {% endif %}
+  <title>Maurice Rahme — Robotics Engineer</title>
+  <meta http-equiv="refresh" content="0;url=/#{{ section }}">
+  <link rel="stylesheet" href="/portfolio.css">
+</head>
+<body>
+  <main class="wrap"><a href="/#{{ section }}">Continue to Maurice Rahme’s portfolio →</a></main>
+</body>
+</html>

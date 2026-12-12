@@ -25,19 +25,19 @@ defaults:
       path: ""
       type: "pages"
     values:
-      layout: "page"
+      layout: "portfolio-redirect"
   -
     scope:
       path: ""
       type: "posts"
     values:
-      layout: "post"
+      layout: "portfolio-redirect"
   -
     scope:
       path: ""
       type: "projects"
     values:
-      layout: "project"
+      layout: "portfolio-redirect"
 
 markdown: kramdown
 
