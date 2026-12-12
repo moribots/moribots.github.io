@@ -196,3 +196,23 @@ summary:after {color:#fb6041}
 .story figure video {display:block;pointer-events:none}
 .story .label {line-height:1.6}
 .story .sources {gap:12px 20px}
+
+/* Only standalone headings use the monogram R. Smaller headings have a thicker sensor bar. */
+@font-face {
+  font-family:"Roger Display";
+  src:url("data:font/woff2;base64,d09GMgABAAAAAAIoAAwAAAAABMwAAAHZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIhwjEgZgADQKgliCQQE2AiQDCgsKAAQgBYIvByAb1QMgrgNsYwrVNxCNYSZm2FIgR/nihfr75oqC3tKKh6+x9P3dDSAodghCkUbhM1FkzyYlIyorLOrGVd9UGAKD5nY/0zynkki0hYKZZrp4ohQqOcDEnYmZ4rVX3SRVa9R6RXDbX/7rP83/uXTTCcw+yWiIVZ42nlDU87VRYx5IpdA9P+23Ta1aCYKieYSIRidAoBXdkkCS/gMQIuQZ62fegTwaDzUKwQd4uxIcyub/f0C5oycASPXpI2AcJGR0ywLdinEUReDwPyAQ/SEgxeP1qMU1eHDWkCXRNtrGn5JP1fPT/J/ySkUpX1PPEfeNjXH/XKo8gv7KVbgryednuPtIjZXn5P6FvB1jtKXJqw93jcJz0+aEmm0uY8aLc3wuezRwHB8VQ3XfOlIW35LU4KpeiVRrq6t/VVvl1VMmdXKVWXkz1gaB4LX/lu5/FeQvAFXySbUmSb8q1ZclEFRTHA2ApktAyF9EHsWkyQgKFBsySGCo0Q0CQgsmSOq0gGxId7SEDddqtiiL0iAMWkeQtDoB2ZLLaEGrVr9XL6zsQcp+3mUkOofLmHl4Pl4o9kXZbF8dWSsjA1sBByZ21uY6nPBAPvDqWwkdB1sTPQMBhzrGFuQ9DducZnyaAAAA") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+0052;
+}
+@font-face {
+  font-family:"Roger Text";
+  src:url("data:font/woff2;base64,d09GMgABAAAAAAIUAAwAAAAABKgAAAHEAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIhwjEgZgADQKglCCPQE2AiQDCgsKAAQgBYIUByAbtgMgjtFLnzK8MMcziaBkPPy7X3lfkqEsoQIsgUXHbs76Na6yrMYVUHgSEgBdXU+Fqf7/c8vOg4u+hVFU1Etr13Hi6DpwhHvT0TyMRtB8N187LIHsCLIQ17DTLA4k38/bRlPHwukJBdxfIv95quGqaSulx2Nm/kcERjEtCSSpaWQQQmCU7s5XjZx+x1NLIfQAjhUi9MXzu9kFX+gHQOqmt1gCCRnTssC0YglFEeg3TWGAfCgQxf0u2jgLcdVZQpbE2MIo/4rfEi8/fiR9P5ni0lyywF8iLtYaF2/VwQ30D27AhczQ5aYLr1oH9+Li7dXUzllrvV/aKRpan3f5eHJsK/vwuwpGEBwfhCqsQWX0zrnTRrTvEeLtjtZ1Wc3sh/szLHyuhD1O5JNUOcj68ybv0/JgKnZntmTrfzfnf/A3/hdQkTUC95vJEgh2EqXfAdiuHEHUcD6GNWshCxSHZJBAW3UOCkLFhElHhdm8iWAJa2/r2SGL0hOmHQSYjDoOs/02gwXMtklXble5p3Hir126W1udwox4rTtS5Aje4OoUJG6io2UObGrZmgattStDNXOumpW5noYW0FfTNRp2CWSUe3icAAAAAA==") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+0052;
+}
+h1:not(a *) {font-family:"Roger Display","Helvetica Neue",Helvetica,Arial,sans-serif}
+h2:not(a *) {
+  font-family:"Roger Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
